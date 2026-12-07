@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraînement Guitare — Théorie &amp; Manche</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎸 Entraînement Guitare</h1>
+  <p class="subtitle">Intervalles · Cycle des quintes · Harmonisation</p>
+</header>
+<main>
+  <section class="controls">
+    <label>Thème
+      <select id="theme"></select>
+    </label>
+    <label>Niveau
+      <select id="level"></select>
+    </label>
+    <label>Accordage
+      <select id="tuning"></select>
+    </label>
+    <label class="checkbox"><input type="checkbox" id="show-names"> Afficher les noms des notes</label>
+    <button id="next">Exercice suivant</button>
+  </section>
+
+  <section class="question-card">
+    <div id="question"></div>
+    <div id="progress"></div>
+    <div id="feedback"></div>
+  </section>
+
+  <section class="fretboard-wrap">
+    <div id="fretboard"></div>
+  </section>
+
+  <details class="help">
+    <summary>Aide-mémoire</summary>
+    <div class="help-grid">
+      <div>
+        <h3>Cycle des quintes</h3>
+        <p>Do → Sol → Ré → La → Mi → Si → Fa# → Ré♭ → La♭ → Mi♭ → Si♭ → Fa → (Do)<br>
+        Chaque pas = une quinte juste (7 demi-tons) ; en sens inverse, une quarte juste (5 demi-tons).</p>
+      </div>
+      <div>
+        <h3>Harmonisation d'une gamme majeure</h3>
+        <p>Triades : I · ii · iii · IV · V · vi · vii°<br>
+        Septièmes : Imaj7 · iim7 · iiim7 · IVmaj7 · V7 · vim7 · viim7b5</p>
+      </div>
+      <div>
+        <h3>Intervalles (demi-tons)</h3>
+        <p>demi-ton 1 · ton 2 · tierce m 3 · tierce M 4 · quarte 5 · tritone 6 · quinte 7 · sixte m 8 · sixte M 9 · 7e m 10 · 7e M 11 · octave 12</p>
+      </div>
+      <div>
+        <h3>Construire une gamme majeure</h3>
+        <p>Ton – Ton – demi-ton – Ton – Ton – Ton – demi-ton<br>
+        Ex. Do : Do Ré Mi Fa Sol La Si</p>
+      </div>
+    </div>
+  </details>
+</main>
+<script src="theory.js"></script>
+<script src="exercises.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

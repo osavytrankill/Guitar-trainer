@@ -1,0 +1,217 @@
+:root {
+  --bg: #14161c;
+  --panel: #1d2028;
+  --panel-2: #232733;
+  --text: #e8eaf0;
+  --muted: #9aa1b2;
+  --accent: #f5a623;
+  --ok: #3ecf6e;
+  --ko: #e5534b;
+  --marker: #4da3ff;
+  --wood: #8a5a33;
+  --wood-dark: #6f4626;
+  --fret: #cfc4b0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header { text-align: center; padding: 18px 12px 6px; }
+header h1 { margin: 0; font-size: 1.5rem; }
+.subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+main { max-width: 900px; margin: 0 auto; padding: 12px 16px 40px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.controls .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  padding-bottom: 8px;
+}
+
+select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid #3a4052;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+#next {
+  background: var(--accent);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+#next:hover { filter: brightness(1.08); }
+
+.question-card {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  min-height: 86px;
+}
+
+#question { font-size: 1.05rem; line-height: 1.5; }
+#progress { margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
+.feedback { margin-top: 8px; font-size: 0.95rem; }
+.feedback.ok { color: var(--ok); }
+.feedback.ko { color: var(--ko); }
+
+.fretboard-wrap {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+}
+
+#fretboard {
+  display: grid;
+  grid-template-columns: 150px repeat(13, minmax(34px, 1fr));
+  min-width: 760px;
+}
+
+.string-label {
+  display: flex;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-right: 8px;
+}
+
+.cell {
+  position: relative;
+  height: 44px;
+  background: var(--wood);
+  border: none;
+  border-right: 2px solid var(--fret);
+  cursor: pointer;
+  padding: 0;
+}
+
+.cell.open {
+  border-right: 6px solid #ddd;
+  background: var(--wood-dark);
+}
+
+.cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(to bottom, #d9d9d9, #8f8f8f);
+}
+
+.cell:hover { filter: brightness(1.15); }
+
+.cell .note-name {
+  position: relative;
+  z-index: 2;
+  display: block;
+  text-align: center;
+  line-height: 44px;
+  font-size: 0.68rem;
+  color: #f3e9dc;
+}
+
+.cell .marker {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--marker);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.cell.hit::after,
+.cell.reveal::after,
+.cell.miss::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.cell.hit::after { background: var(--ok); }
+.cell.reveal::after { background: transparent; border: 2px dashed var(--ok); }
+.cell.miss::after { background: var(--ko); }
+
+.fret-number {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-top: 6px;
+}
+
+.help {
+  margin-top: 16px;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.help summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.help h3 { margin: 0 0 4px; font-size: 0.9rem; color: var(--text); }
+.help p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 640px) {
+  #fretboard { grid-template-columns: 110px repeat(13, minmax(26px, 1fr)); }
+  .cell { height: 38px; }
+  .cell .note-name { line-height: 38px; }
+}
